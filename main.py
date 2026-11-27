@@ -29,11 +29,14 @@ TEXT = (
 
 
 def main() -> None:
-    out_dir = "/output"
+    # The harness mounts its output directory at /output; honour an
+    # override so the entry can also be run locally without root.
+    out_dir = os.environ.get("ENTRY_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(TEXT)
+    print(f"wrote {path} ({len(TEXT)} characters)")
 
 
 if __name__ == "__main__":
